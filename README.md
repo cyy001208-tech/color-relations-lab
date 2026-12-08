@@ -1,6 +1,6 @@
 # 色彩关系实验室
 
-给已经定好的主色找配色。做海报时，已有一个底色，可以沿色轮找出相近的颜色给插图使用。渐变的首尾颜色已经确定时，也可以指定总色数，让工具算出中间色。点选或拖动色轮上的点，底部色组会实时更新，可直接复制到图稿中。[打开配色工具](https://color-relations-lab.chunjiezr.chatgpt.site/)
+给已经定好的主色找配色。做海报时，已有一个底色，可以沿色轮找出相近的颜色给插图使用。渐变的首尾颜色已经确定时，也可以指定总色数，让工具算出中间色。点选或拖动色轮上的点，底部色组会实时更新，可直接复制到图稿中。[打开中文版](https://color-relations-lab.chunjiezr.chatgpt.site/?lang=zh) · [Open in English](https://color-relations-lab.chunjiezr.chatgpt.site/?lang=en)
 
 ## 三组可直接调整的配色
 

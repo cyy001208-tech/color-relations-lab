@@ -1,4 +1,5 @@
-import {clamp,decode,encode,rawLinear,mapGamut} from './color.js?v=11';
+import {t as tr} from './locale.js';
+import {clamp,decode,encode,rawLinear,mapGamut} from './color.js?v=13';
 // Deliberately non-calibrated optical demonstration. No material coefficients
 // or emission spectrum can be inferred from a selected RGB color.
 function prepareMaterial(s){const alpha=s.lightAngle*Math.PI/180,beta=s.incidence*Math.PI/180;return {material:s.material,ambient:s.ambient/100,power:s.sourcePower/100,excitation:s.excitation/100,lightX:s.lightX,lightY:s.lightY,incidenceCos:Math.max(Math.cos(beta),0),retroReturn:Math.exp(-((alpha/(5*Math.PI/180))**2)),specularHighlight:Math.max(Math.cos(2*beta-alpha),0)**40}}
@@ -22,13 +23,13 @@ export function sdrSceneColor(p3){
  return scaled.map(v=>clamp(encode(Y+(v-Y)*saturation)));
 }
 export function renderEffect(canvas,s,palette){const ctx=canvas.getContext('2d'),w=960,h=260;canvas.width=w;canvas.height=h;ctx.fillStyle='#101923';ctx.fillRect(0,0,w,h);const left=100,right=20,top=29,gap=7,cw=(w-left-right-gap*(palette.length-1))/palette.length;
- ctx.font='15px sans-serif';ctx.fillStyle='#bbc9d5';ctx.textAlign='left';ctx.fillText(s.materialEnabled?'普通样片':'普通参考',12,top+42);ctx.fillText(!s.materialEnabled?'当前曝光':{retro:'逆反射',fluorescent:'荧光状态',reflective:'漫反射',specular:'镜面反射'}[s.material],12,top+145);
+ ctx.font='15px sans-serif';ctx.fillStyle='#bbc9d5';ctx.textAlign='left';ctx.fillText(s.materialEnabled?tr('普通样片'):tr('普通参考'),12,top+42,left-21);ctx.fillText(!s.materialEnabled?tr('当前曝光'):{retro:tr('逆反射'),fluorescent:tr('荧光状态'),reflective:tr('漫反射'),specular:tr('镜面反射')}[s.material],12,top+145,left-21);
  const material=s.materialEnabled,rows=[top,top+105],linearPalette=palette.map(sceneLinear),light=material?prepareMaterial(s):null;
  for(let row=0;row<2;row++)for(let i=0;i<palette.length;i++){const x=left+i*(cw+gap),y=rows[row],ww=Math.max(1,Math.floor(cw)),hh=86,linear=linearPalette[i];
   if(material){const im=ctx.createImageData(ww,hh);for(let py=0;py<hh;py++)for(let px=0;px<ww;px++){const u=(x+px-left)/(w-left-right),v=(py/hh)*.7+.15,rgb=sdrSceneColor(preparedRadiance(linear,light,u,v,!!row).map(v=>v*s.hdrGain)),k=(py*ww+px)*4;for(let c=0;c<3;c++)im.data[k+c]=Math.round(rgb[c]*255);im.data[k+3]=255}ctx.putImageData(im,x,y)}
   else{const gain=row?s.hdrGain:1,rgb=sdrSceneColor(linear.map(v=>v*gain)).map(v=>Math.round(v*255));ctx.fillStyle=`rgb(${rgb.join(',')})`;/* Match putImageData's integer destination, without fractional-edge antialiasing. */ctx.fillRect(Math.trunc(x),y,ww,hh)}
   ctx.fillStyle='#d5e1eb';ctx.font='12px monospace';ctx.fillText(String(i+1).padStart(2,'0'),x+3,row===0?19:top+100)}
- if(material){const x=left+s.lightX*(w-left-right);ctx.strokeStyle='#ecf2cb';ctx.fillStyle='#ecf2cb';ctx.beginPath();ctx.arc(x,246,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(x-12,246);ctx.lineTo(x+12,246);ctx.stroke();ctx.font='12px sans-serif';ctx.fillText('拖动光点 / 调整照射位置',Math.min(x+20,w-194),250)}
+ if(material){const x=left+s.lightX*(w-left-right);ctx.strokeStyle='#ecf2cb';ctx.fillStyle='#ecf2cb';ctx.beginPath();ctx.arc(x,246,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(x-12,246);ctx.lineTo(x+12,246);ctx.stroke();ctx.font='12px sans-serif';ctx.fillText(tr('拖动光点 / 调整照射位置'),Math.min(x+20,w-194),250)}
 }
 export class HDRRenderer{
  constructor(canvas){this.canvas=canvas;this.ready=false;this.message='SDR 压缩示意 · 可调整增益观察相对变化';}

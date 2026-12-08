@@ -26,3 +26,32 @@ html{overflow:hidden}body{width:100%;grid-template-columns:minmax(0,1fr)}body>*{
 #effectStage.collapsed,#hdrStage.collapsed{height:29px!important;min-height:29px;margin-bottom:5px}#effectStage.collapsed canvas,#effectStage.collapsed>#effectCaption,#hdrStage.collapsed canvas,#hdrStage.collapsed>span{display:none!important}#xyGuides>p:not(#xySelectionStatus){display:none}.fold-samples{white-space:nowrap}#effectStage.expanded.collapsed,#hdrStage.expanded.collapsed{position:relative;inset:auto}#xySelectionStatus{max-width:100%}body.hdr-mode .wheel-stage,body.material-mode .wheel-stage{min-height:50px}
 @media(max-height:850px){#hdrStage{height:111px}#hdrStage canvas{height:62px}#effectStage{height:120px}#effectStage canvas{height:75px}#hdrActualCaption{font-size:9px!important}.workbar{min-height:36px}.view-controls{min-height:30px}.stage-bottom{min-height:72px}.stage-bottom .notice{font-size:9px}.stage-bottom .wheel-instruction{font-size:9px}.light-control label{min-height:27px!important}.calculation-hint{font-size:9px}}
 @media(max-width:600px){.hdr-heading>span{max-width:105px;line-height:1.2}.hdr-heading i{display:none}.sample-actions{gap:3px}.sample-actions button{min-height:23px}.effect-label{padding:3px 5px}.effect-label>span{max-width:118px;line-height:1.3}#hdrStage span{font-size:9px;padding-top:2px;padding-bottom:2px}.stage-bottom .notice{max-height:25px;overflow:hidden}}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.language-switch a { color: #44525b; padding: 0.4rem 0.12rem; text-decoration: none; }
+.language-switch a[aria-current] { color: #101c23; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.language-switch a:focus-visible { outline: 2px solid #176f75; outline-offset: 2px; }
+.language-switch span { color: #757f85; }
+@media(max-width:600px) {
+  .topbar { gap: 4px; }
+  .brand { gap: 6px; }
+  .brand .mark { display: none; }
+  .brand strong { white-space: normal; line-height: 1.1; }
+  .language-switch { font-size: 0.72rem; gap: 0.1rem; }
+  .toolbar label { min-width: 0; }
+}
+
+html[lang="en"] .preset-buttons { flex-wrap: wrap; }
+html[lang="en"] .preset-buttons button { flex: 1 1 6.5rem; white-space: normal; }
+@media(min-width:1000px) {
+  html[lang="en"] #displayMode { width: 10.5rem; }
+  html[lang="en"] #space { width: 10.75rem; }
+  html[lang="en"] #appearance { width: 10rem; }
+}

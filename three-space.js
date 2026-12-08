@@ -1,4 +1,5 @@
-import {clamp,labToLch,lchToLab,nativeToLch,targetGamut,rawLinear,mapGamut,lchRgb,encode} from './color.js?v=11';
+import {t as tr, msg as phrase} from './locale.js';
+import {clamp,labToLch,lchToLab,nativeToLch,targetGamut,rawLinear,mapGamut,lchRgb,encode} from './color.js?v=13';
 
 // An orthographic OKLab view. The display mesh is smoothly shaded; selection
 // intersects the continuous device gamut independently of its mesh resolution.
@@ -129,8 +130,8 @@ export function drawThreeSurface(ctx,s){
   if(L<1e-8||L>1-1e-8){const p=projection([L,0,0],s);ctx.fillStyle=L>.5?'#fff':'#000';ctx.strokeStyle='#607382';ctx.beginPath();ctx.arc(p[0],p[1],4,0,Math.PI*2);ctx.fill();ctx.stroke()}
  }else drawImageOverBackground(ctx,surfaceImage(ctx,projectedMesh(s)));
  drawAxes(ctx,s,slice?L:.5);
- ctx.fillStyle='#526a78';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillText(`${gamut==='rec2020'?'Rec.2020':gamut==='p3'?'Display P3':'sRGB'} ${slice?`明度截面 · L ${(L*100).toFixed(0)}%`:'连续色域表面'} → OKLab`,25,20);
- if(slice&&L>=1e-8&&L<=1-1e-8&&Math.abs(Math.sin(camera(s).pitch))<SIDE_EPS){ctx.textAlign='center';ctx.fillText('截面接近侧视，请旋转后取色',250,450)}
+ ctx.fillStyle='#526a78';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillText(`${gamut==='rec2020'?'Rec.2020':gamut==='p3'?'Display P3':'sRGB'} ${slice?phrase`明度截面 · L ${(L*100).toFixed(0)}%`:tr('连续色域表面')} → OKLab`,25,20);
+ if(slice&&L>=1e-8&&L<=1-1e-8&&Math.abs(Math.sin(camera(s).pitch))<SIDE_EPS){ctx.textAlign='center';ctx.fillText(tr('截面接近侧视，请旋转后取色'),250,450)}
  ctx.restore();
 }
 export function pickThreeSurface(point,s,tolerance=15){
